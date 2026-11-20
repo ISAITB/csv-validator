@@ -94,9 +94,19 @@ public class StatisticReportingAspect extends StatisticReporting {
      *
      * @param joinPoint The original call's information.
      */
-    @Before(value = "execution(public * eu.europa.ec.itb.csv.gitb.ValidationServiceImpl.validate(..))")
+    @Before(value = "execution(public * eu.europa.ec.itb.csv.gitb.ValidationServiceImpl.validate(com.gitb.vs.ValidateRequest))")
     public void getSoapCallContext(JoinPoint joinPoint) {
         handleSoapCallContext(joinPoint);
+    }
+
+    /**
+     * Advice to obtain the arguments passed to the GITB REST API call.
+     *
+     * @param joinPoint The original call's information.
+     */
+    @Before(value = "execution(public * eu.europa.ec.itb.csv.rest.gitb.GitbRestValidationController.validate(..))")
+    public void getGitbRestCallContext(JoinPoint joinPoint) {
+        handleGitbRestCallContext(joinPoint);
     }
 
     /**
