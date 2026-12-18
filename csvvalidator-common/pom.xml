@@ -30,9 +30,9 @@
         </dependency>
         <dependency>
             <groupId>org.apache.tika</groupId>
-            <artifactId>tika-parsers-standard-package</artifactId>
+            <artifactId>tika-encoding-detector-icu4j</artifactId>
         </dependency>
-        <!-- Force bouncycastle to v1.78 to avoid CVEs (transitively brought in via tika-parsers-standard-package) - START -->
+        <!-- BouncyCastle libraries (versions managed in commons) - START -->
         <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcprov-jdk18on</artifactId>
